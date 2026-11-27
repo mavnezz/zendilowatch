@@ -1,6 +1,6 @@
 # Testing
 
-How Logdock is tested. Architecture and terms: [architecture.md](architecture.md).
+How zendiloWatch is tested. Architecture and terms: [architecture.md](architecture.md).
 
 ## Levels
 
@@ -8,8 +8,8 @@ How Logdock is tested. Architecture and terms: [architecture.md](architecture.md
 |---|---|---|
 | Unit tests | domain rules: grouping, redaction, retention, limits, parsers | `cargo test`; part of `just check` |
 | Protocol tests | the envelope parser | payloads recorded from the SDK versions the apps use, plus property tests for broken input |
-| Feature tests | the assembled server through its router | `crates/logdockd/tests/`: `App::build` with a temporary data directory, requests through the real router |
-| Architecture tests | crate boundaries and rules | `logdock-architecture`; part of `just check` |
+| Feature tests | the assembled server through its router | `crates/zendilowatchd/tests/`: `App::build` with a temporary data directory, requests through the real router |
+| Architecture tests | crate boundaries and rules | `zendilowatch-architecture`; part of `just check` |
 | Frontend tests | components and pages | Vitest with the API answered in the test (`src/shared/testing`) |
 | End-to-end | from Laravel to the interface's API | `compose.dev.yaml`, see [End to end](#end-to-end) |
 | Image | the image starts, is healthy, stops cleanly | CI's *Docker image* job |
@@ -22,7 +22,7 @@ runs it on every push and builds and starts the image.
 
 ## Benchmark
 
-`cargo test -p logdock-infra --release -- --ignored --nocapture benchmark` writes entries
+`cargo test -p zendilowatch-infra --release -- --ignored --nocapture benchmark` writes entries
 like a Laravel app's (a message, two attributes, a request ID) through the writer as the
 SDK endpoint does, then searches them. `BENCH_ENTRIES` sets how many (default 200,000).
 
@@ -39,31 +39,31 @@ FTS5 tokenizer `unicode61` with `tokenchars '_'` and full detail:
 
 Against the sizing of architecture.md, 5.6: the target of 2,500 entries/s is met three
 times over; one million entries a day take about 0.55 GB a day, 16 GB for 30 days. The
-server Logdock will run on was not measured yet [Open].
+server zendiloWatch will run on was not measured yet [Open].
 
 ## End to end
 
-`just e2e` (`dev/e2e/run.mjs`, Node 24 and Docker) runs Logdock and the Laravel
+`just e2e` (`dev/e2e/run.mjs`, Node 24 and Docker) runs zendiloWatch and the Laravel
 test app together, as `compose.dev.yaml` describes them:
 
-- `logdock`, built from `docker/Dockerfile`, with Mailpit as its mail server;
+- `zendilowatch`, built from `docker/Dockerfile`, with Mailpit as its mail server;
 - the test app (`dev/laravel`: Laravel 13, sentry-laravel, set up as
   [laravel.md](laravel.md) says) as `web`, `worker` (`queue:work`, named
   `horizon`) and `scheduler`, sharing a SQLite database;
-- `capture` between the app and Logdock, which keeps what the SDK sent in
+- `capture` between the app and zendiloWatch, which keeps what the SDK sent in
   `dev/captured/`;
 - Nginx in front of the app, Vector (`forwarders/vector`) reading Nginx's
   output and the app's JSON log file, and Fluent Bit (`forwarders/fluent-bit`)
   getting the worker's output through Docker's fluentd logging driver, each
   with a key of its own.
 
-The script starts from nothing, sets Logdock up, creates a project with the
+The script starts from nothing, sets zendiloWatch up, creates a project with the
 stage `staging` only, a key of the whole project and an address to notify,
 starts the app with the key's DSN (no `SENTRY_ENVIRONMENT`), calls its scenarios
 (`/scenario/log`, `/fail`, `/handled`, `/job`, `/work`, `/slow`, a
 scheduler run with one task that succeeds and one that fails), with tracing
 at 100 % and every scheduled task monitored, and checks
-through Logdock's API:
+through zendiloWatch's API:
 
 | Check | What it shows |
 |---|---|
@@ -87,13 +87,13 @@ through Logdock's API:
 | a new issue is mailed | notifications through SMTP |
 | ingest refused nothing, the envelopes were captured | |
 
-`just e2e --keep` (or `just dev-stack`) leaves it all running: Logdock on
-http://localhost:18480 (`dev@logdock.test`, `logdock-dev-password`), the app on
+`just e2e --keep` (or `just dev-stack`) leaves it all running: zendiloWatch on
+http://localhost:18480 (`dev@zendilowatch.test`, `zendilowatch-dev-password`), the app on
 http://localhost:18400 and Mailpit on http://localhost:18425, also on the
 host's other addresses (`DEV_BIND=127.0.0.1` keeps them on the host).
 
 What the SDK sent is kept as fixtures in
-`backend/crates/logdock-sentry/tests/fixtures/`; the parser's tests and the
+`backend/crates/zendilowatch-sentry/tests/fixtures/`; the parser's tests and the
 feature test `takes_what_sentry_laravel_really_sends` replay them. To renew
 them for a new SDK version, run `just e2e` and copy from `dev/captured/`.
 

@@ -14,7 +14,7 @@ export const REMEMBERED: Record<string, readonly string[]> = {
   '/queues': ['queue'],
 }
 
-const key = (path: string) => `logdock.filters${path}`
+const key = (path: string) => `zendilowatch.filters${path}`
 
 export function remember(path: string, query: LocationQuery): void {
   const skipped = REMEMBERED[path]

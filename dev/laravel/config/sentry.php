@@ -53,7 +53,7 @@ return [
     // @see: https://docs.sentry.io/platforms/php/guides/laravel/configuration/options/#send_default_pii
     'send_default_pii' => env('SENTRY_SEND_DEFAULT_PII', false),
 
-    // Logdock: a slow or unreachable Logdock holds a PHP worker this long at
+    // zendiloWatch: a slow or unreachable zendiloWatch holds a PHP worker this long at
     // most per send, instead of the SDK's 2 s to connect and 5 s in total.
     'http_connect_timeout' => (float) env('SENTRY_HTTP_CONNECT_TIMEOUT', 0.5),
     'http_timeout' => (float) env('SENTRY_HTTP_TIMEOUT', 2),

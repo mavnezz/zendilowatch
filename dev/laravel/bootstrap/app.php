@@ -16,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        // Reports exceptions to Logdock through the Sentry SDK.
+        // Reports exceptions to zendiloWatch through the Sentry SDK.
         Integration::handles($exceptions);
 
         $exceptions->shouldRenderJsonWhen(

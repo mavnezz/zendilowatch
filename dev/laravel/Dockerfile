@@ -1,4 +1,4 @@
-# The Laravel app Logdock is tried with (docs/testing.md): the skeleton of
+# The Laravel app zendiloWatch is tried with (docs/testing.md): the skeleton of
 # laravel/laravel 13, the dependencies pinned in composer.lock, and the few
 # files here that docs/architecture.md, 8 asks of an app. For development
 # only: php artisan serve, SQLite, no TLS.

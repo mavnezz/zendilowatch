@@ -321,9 +321,9 @@ checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
 
 [[package]]
 name = "cookie"
-version = "0.18.2"
+version = "0.18.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
+checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
 dependencies = [
  "percent-encoding",
  "time",
@@ -550,9 +550,9 @@ checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
 name = "form_urlencoded"
-version = "1.2.2"
+version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
+checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
 dependencies = [
  "percent-encoding",
 ]
@@ -1082,193 +1082,6 @@ name = "log"
 version = "0.4.35"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
-
-[[package]]
-name = "logdock-api"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "axum",
- "axum-extra",
- "http-body-util",
- "logdock-identity",
- "logdock-issues",
- "logdock-kernel",
- "logdock-logs",
- "logdock-monitors",
- "logdock-performance",
- "logdock-projects",
- "logdock-retention",
- "logdock-sentry",
- "serde",
- "serde_json",
- "tempfile",
- "tokio",
- "tokio-stream",
- "tower",
- "tower-http",
- "tracing",
- "utoipa",
- "utoipa-axum",
-]
-
-[[package]]
-name = "logdock-architecture"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "logdock-identity"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "logdock-kernel",
- "thiserror",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "logdock-infra"
-version = "0.1.0"
-dependencies = [
- "argon2",
- "async-trait",
- "flate2",
- "getrandom 0.4.3",
- "jiff",
- "lettre",
- "logdock-identity",
- "logdock-issues",
- "logdock-kernel",
- "logdock-logs",
- "logdock-monitors",
- "logdock-performance",
- "logdock-projects",
- "logdock-retention",
- "rustix",
- "serde",
- "serde_json",
- "sha2",
- "sqlx",
- "tempfile",
- "thiserror",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "logdock-issues"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "logdock-kernel",
- "thiserror",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "logdock-kernel"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "thiserror",
-]
-
-[[package]]
-name = "logdock-logs"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "logdock-kernel",
- "thiserror",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "logdock-monitors"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "logdock-kernel",
- "thiserror",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "logdock-performance"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "logdock-kernel",
- "thiserror",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "logdock-projects"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "logdock-kernel",
- "thiserror",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "logdock-retention"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "logdock-kernel",
- "thiserror",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "logdock-sentry"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror",
-]
-
-[[package]]
-name = "logdockd"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "axum",
- "flate2",
- "http-body-util",
- "logdock-api",
- "logdock-identity",
- "logdock-infra",
- "logdock-issues",
- "logdock-kernel",
- "logdock-logs",
- "logdock-monitors",
- "logdock-performance",
- "logdock-projects",
- "logdock-retention",
- "serde_json",
- "tempfile",
- "thiserror",
- "tokio",
- "tower",
- "tracing",
- "tracing-subscriber",
-]
 
 [[package]]
 name = "matchers"
@@ -2417,9 +2230,9 @@ checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
 
 [[package]]
 name = "url"
-version = "2.5.8"
+version = "2.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed"
+checksum = "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
 dependencies = [
  "form_urlencoded",
  "idna",
@@ -2694,6 +2507,193 @@ dependencies = [
  "quote",
  "syn 3.0.10",
  "synstructure",
+]
+
+[[package]]
+name = "zendilowatch-api"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "axum",
+ "axum-extra",
+ "http-body-util",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "tokio-stream",
+ "tower",
+ "tower-http",
+ "tracing",
+ "utoipa",
+ "utoipa-axum",
+ "zendilowatch-identity",
+ "zendilowatch-issues",
+ "zendilowatch-kernel",
+ "zendilowatch-logs",
+ "zendilowatch-monitors",
+ "zendilowatch-performance",
+ "zendilowatch-projects",
+ "zendilowatch-retention",
+ "zendilowatch-sentry",
+]
+
+[[package]]
+name = "zendilowatch-architecture"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "zendilowatch-identity"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "zendilowatch-kernel",
+]
+
+[[package]]
+name = "zendilowatch-infra"
+version = "0.1.0"
+dependencies = [
+ "argon2",
+ "async-trait",
+ "flate2",
+ "getrandom 0.4.3",
+ "jiff",
+ "lettre",
+ "rustix",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "zendilowatch-identity",
+ "zendilowatch-issues",
+ "zendilowatch-kernel",
+ "zendilowatch-logs",
+ "zendilowatch-monitors",
+ "zendilowatch-performance",
+ "zendilowatch-projects",
+ "zendilowatch-retention",
+]
+
+[[package]]
+name = "zendilowatch-issues"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "zendilowatch-kernel",
+]
+
+[[package]]
+name = "zendilowatch-kernel"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "thiserror",
+]
+
+[[package]]
+name = "zendilowatch-logs"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "zendilowatch-kernel",
+]
+
+[[package]]
+name = "zendilowatch-monitors"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "zendilowatch-kernel",
+]
+
+[[package]]
+name = "zendilowatch-performance"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "zendilowatch-kernel",
+]
+
+[[package]]
+name = "zendilowatch-projects"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "zendilowatch-kernel",
+]
+
+[[package]]
+name = "zendilowatch-retention"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "zendilowatch-kernel",
+]
+
+[[package]]
+name = "zendilowatch-sentry"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
+name = "zendilowatchd"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "axum",
+ "flate2",
+ "http-body-util",
+ "serde_json",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "tower",
+ "tracing",
+ "tracing-subscriber",
+ "zendilowatch-api",
+ "zendilowatch-identity",
+ "zendilowatch-infra",
+ "zendilowatch-issues",
+ "zendilowatch-kernel",
+ "zendilowatch-logs",
+ "zendilowatch-monitors",
+ "zendilowatch-performance",
+ "zendilowatch-projects",
+ "zendilowatch-retention",
 ]
 
 [[package]]

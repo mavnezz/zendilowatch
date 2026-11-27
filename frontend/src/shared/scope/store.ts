@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, watch } from 'vue'
 
-const STORAGE_KEY = 'logdock.scope'
+const STORAGE_KEY = 'zendilowatch.scope'
 
 interface Stored {
   project: number | null

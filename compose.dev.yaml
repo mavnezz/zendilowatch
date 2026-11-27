@@ -1,22 +1,22 @@
-# Logdock with a Laravel app that sends to it: for trying both together and
+# zendiloWatch with a Laravel app that sends to it: for trying both together and
 # for the end-to-end check, `just e2e` (docs/testing.md). Not for a server:
 # fixed setup code and app key, plain HTTP, everything on localhost.
 #
-#   Logdock    http://localhost:18480   (setup code dev-setup-code)
+#   zendiloWatch    http://localhost:18480   (setup code dev-setup-code)
 #   Laravel    http://localhost:18400   (/scenario/log, /fail, /handled, /job)
-#   Mailpit    http://localhost:18425   (the e-mail Logdock sends)
+#   Mailpit    http://localhost:18425   (the e-mail zendiloWatch sends)
 #   Nginx      http://localhost:18401   (in front of Laravel)
 #
 # The Laravel containers send to `capture`, which keeps a copy of what the
-# SDK sent in dev/captured/ and passes it on to Logdock. Their DSN comes from
+# SDK sent in dev/captured/ and passes it on to zendiloWatch. Their DSN comes from
 # LARAVEL_DSN, which dev/e2e/run.mjs creates. The forwarders (docs/forwarders.md)
 # get keys of their own: Vector reads Nginx's output and Laravel's JSON log
 # file, Fluent Bit gets the worker's output through Docker's fluentd driver.
-name: logdock-dev
+name: zendilowatch-dev
 
 x-laravel: &laravel
   build: dev/laravel
-  image: logdock-dev-laravel
+  image: zendilowatch-dev-laravel
   restart: unless-stopped
   volumes:
     - laravel-data:/data
@@ -47,25 +47,25 @@ x-laravel: &laravel
     LOG_SERVER: dev-host
 
 services:
-  logdock:
+  zendilowatch:
     build:
       context: .
       dockerfile: docker/Dockerfile
-    image: logdock:dev
+    image: zendilowatch:dev
     restart: unless-stopped
     user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      LOGDOCK_PUBLIC_URL: http://localhost:18480
-      LOGDOCK_SECURE_COOKIES: "false"
-      LOGDOCK_SETUP_CODE: dev-setup-code
-      LOGDOCK_SMTP_URL: smtp://mailpit:1025
-      LOGDOCK_MAIL_FROM: Logdock <logdock@logdock.test>
-      LOGDOCK_LOG_FORMAT: text
-      LOGDOCK_MIN_FREE_DISK: 100MiB
+      ZENDILOWATCH_PUBLIC_URL: http://localhost:18480
+      ZENDILOWATCH_SECURE_COOKIES: "false"
+      ZENDILOWATCH_SETUP_CODE: dev-setup-code
+      ZENDILOWATCH_SMTP_URL: smtp://mailpit:1025
+      ZENDILOWATCH_MAIL_FROM: zendiloWatch <zendilowatch@zendilowatch.test>
+      ZENDILOWATCH_LOG_FORMAT: text
+      ZENDILOWATCH_MIN_FREE_DISK: 100MiB
     ports:
       - "${DEV_BIND:+${DEV_BIND}:}18480:8080"
     volumes:
-      - ./dev/data/logdock:/data
+      - ./dev/data/zendilowatch:/data
 
   capture:
     image: node:24-alpine
@@ -73,7 +73,7 @@ services:
     user: "${PUID:-1000}:${PGID:-1000}"
     command: ["node", "/e2e/capture.mjs"]
     environment:
-      UPSTREAM: http://logdock:8080
+      UPSTREAM: http://zendilowatch:8080
       OUT: /captured
     volumes:
       - ./dev/e2e:/e2e:ro
@@ -135,7 +135,7 @@ services:
     image: nginx:1.31.9-alpine
     restart: unless-stopped
     labels:
-      logdock.forward: "true"
+      zendilowatch.forward: "true"
     volumes:
       - ./dev/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     ports:
@@ -148,10 +148,10 @@ services:
     restart: unless-stopped
     environment:
       VECTOR_DANGEROUSLY_ALLOW_ENV_VAR_INTERPOLATION: "true"
-      LOGDOCK_URL: http://logdock:8080
-      LOGDOCK_KEY: ${LOGDOCK_VECTOR_KEY:-}
-      LOGDOCK_STACK: logdock-dev
-      LOGDOCK_HOST: dev-host
+      ZENDILOWATCH_URL: http://zendilowatch:8080
+      ZENDILOWATCH_KEY: ${ZENDILOWATCH_VECTOR_KEY:-}
+      ZENDILOWATCH_STACK: zendilowatch-dev
+      ZENDILOWATCH_HOST: dev-host
       LARAVEL_LOGS: /laravel/logs
     volumes:
       - ./forwarders/vector/vector.yaml:/etc/vector/vector.yaml:ro
@@ -164,11 +164,11 @@ services:
     restart: unless-stopped
     command: ["/fluent-bit/bin/fluent-bit", "-c", "/config/fluent-bit.yaml"]
     environment:
-      LOGDOCK_HOST_NAME: logdock
-      LOGDOCK_PORT: "8080"
-      LOGDOCK_TLS: "off"
-      LOGDOCK_KEY: ${LOGDOCK_FLUENT_KEY:-}
-      LOGDOCK_HOST: dev-host
+      ZENDILOWATCH_HOST_NAME: zendilowatch
+      ZENDILOWATCH_PORT: "8080"
+      ZENDILOWATCH_TLS: "off"
+      ZENDILOWATCH_KEY: ${ZENDILOWATCH_FLUENT_KEY:-}
+      ZENDILOWATCH_HOST: dev-host
     ports:
       - "127.0.0.1:18424:24224"
     volumes:

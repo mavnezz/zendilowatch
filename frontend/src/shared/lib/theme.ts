@@ -5,7 +5,7 @@ import { ref } from 'vue'
 
 export type ThemePreference = 'light' | 'dark' | 'system'
 
-const STORAGE_KEY = 'logdock.theme'
+const STORAGE_KEY = 'zendilowatch.theme'
 const prefersDark = () => window.matchMedia('(prefers-color-scheme: dark)')
 
 export function themePreference(): ThemePreference {

@@ -92,8 +92,8 @@ jobs:
         with:
           context: .
           file: docker/Dockerfile
-          build-args: LOGDOCK_VERSION=${{ steps.version.outputs.version }}
-          tags: logdock:ci
+          build-args: ZENDILOWATCH_VERSION=${{ steps.version.outputs.version }}
+          tags: zendilowatch:ci
           load: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
@@ -102,16 +102,16 @@ jobs:
       - name: Smoke test
         run: |
           mkdir -p data && sudo chown 65532:65532 data
-          docker run -d --name logdock -v "$PWD/data:/data" -e LOGDOCK_PUBLIC_URL=http://localhost:8080 \
-            -e LOGDOCK_MIN_FREE_DISK=100MB -p 8080:8080 logdock:ci
+          docker run -d --name zendilowatch -v "$PWD/data:/data" -e ZENDILOWATCH_PUBLIC_URL=http://localhost:8080 \
+            -e ZENDILOWATCH_MIN_FREE_DISK=100MB -p 8080:8080 zendilowatch:ci
           for _ in $(seq 30); do
             if curl -fsS http://localhost:8080/health/ready; then break; fi
             sleep 1
           done
           curl -fsS http://localhost:8080/health/ready
           curl -fsS http://localhost:8080/ | grep -q '<div id="app">'
-          docker stop --time 30 logdock
-          test "$(docker inspect -f '{{.State.ExitCode}}' logdock)" = 0
+          docker stop --time 30 zendilowatch
+          test "$(docker inspect -f '{{.State.ExitCode}}' zendilowatch)" = 0
 
   e2e:
     name: End to end
@@ -125,7 +125,7 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      # Logdock and the Laravel test app in Docker (compose.dev.yaml); see
+      # zendiloWatch and the Laravel test app in Docker (compose.dev.yaml); see
       # docs/testing.md.
       - name: just e2e
         run: node dev/e2e/run.mjs
@@ -186,7 +186,7 @@ jobs:
         with:
           context: .
           file: docker/Dockerfile
-          build-args: LOGDOCK_VERSION=${{ steps.version.outputs.version }}
+          build-args: ZENDILOWATCH_VERSION=${{ steps.version.outputs.version }}
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

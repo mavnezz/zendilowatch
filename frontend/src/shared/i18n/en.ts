@@ -1,7 +1,7 @@
 // The English texts define the structure every other language must match.
 const en = {
   app: {
-    name: 'Logdock',
+    name: 'zendiloWatch',
     tagline: 'Logs, errors and monitoring for your Laravel apps',
   },
   common: {
@@ -458,18 +458,18 @@ const en = {
     passwordRule: 'At least 10 characters.',
   },
   setup: {
-    title: 'Set up Logdock',
+    title: 'Set up zendiloWatch',
     description:
       'Create the first administrator. Everyone else is invited from the accounts page later.',
     code: 'Setup code',
     codeHint:
-      'Logdock wrote it to its log at the start: docker compose logs logdock | grep setup_code',
+      'zendiloWatch wrote it to its log at the start: docker compose logs zendilowatch | grep setup_code',
     submit: 'Create administrator',
   },
   tokens: {
     title: 'API tokens',
     description:
-      'Let programs read Logdock as you: scripts through the API, Claude through MCP. A token reads everything you can read; with “Read and triage” it also resolves, mutes and reopens issues. Nothing else.',
+      'Let programs read zendiloWatch as you: scripts through the API, Claude through MCP. A token reads everything you can read; with “Read and triage” it also resolves, mutes and reopens issues. Nothing else.',
     create: 'New token',
     name: 'Name',
     nameHint: 'What it is for, e.g. claude on my laptop.',
@@ -488,7 +488,7 @@ const en = {
     token: 'Token',
     claude: 'Claude Code',
     claudeHint:
-      'Adds Logdock as an MCP server. Claude then searches logs, reads issues with their stack traces, follows traces and looks at performance.',
+      'Adds zendiloWatch as an MCP server. Claude then searches logs, reads issues with their stack traces, follows traces and looks at performance.',
     api: 'API',
     apiHint: 'The API is described at /api/v1/openapi.json; the token goes in every request.',
     copy: 'Copy',
@@ -519,7 +519,7 @@ const en = {
       'Optional, comma-separated, as the app names them (APP_ENV). Stages also appear by themselves with their first data.',
     created: 'Created',
     empty: 'No project yet',
-    emptyHint: 'Create a project for each application that sends to Logdock.',
+    emptyHint: 'Create a project for each application that sends to zendiloWatch.',
     detailDescription: 'Stages, ingest keys and what ingest did lately.',
     newEnvironment: 'New stage, e.g. staging',
     removeEnvironment: 'Remove stage {name}',
@@ -649,7 +649,7 @@ const en = {
   accounts: {
     title: 'Accounts',
     description:
-      'Who may use Logdock. Members read everything and resolve issues; administrators also manage.',
+      'Who may use zendiloWatch. Members read everything and resolve issues; administrators also manage.',
     create: 'New account',
     role: 'Role',
     roleHint: 'Administrators manage projects, keys and accounts.',
@@ -675,11 +675,11 @@ const en = {
     outcomes: { success: 'done', failure: 'failed', denied: 'denied' },
   },
   problems: {
-    network: 'Logdock cannot be reached.',
+    network: 'zendiloWatch cannot be reached.',
     unknown: 'Something went wrong.',
     invalid_credentials: 'Wrong e-mail address or password.',
     too_many_attempts: 'Too many attempts. Try again in a few minutes.',
-    setup_completed: 'Logdock is set up already. Sign in instead.',
+    setup_completed: 'zendiloWatch is set up already. Sign in instead.',
     invalid_setup_code: 'The setup code is wrong.',
     email_taken: 'An account with this e-mail address exists.',
     last_admin: 'At least one enabled administrator must remain.',
@@ -688,11 +688,11 @@ const en = {
     name_taken: 'A project of that name exists.',
     environment_taken: 'The project has a stage of that name.',
     environment_in_use: 'The stage still has keys. Revoke them first.',
-    mail_not_configured: 'No mail server is configured: set LOGDOCK_SMTP_URL.',
+    mail_not_configured: 'No mail server is configured: set ZENDILOWATCH_SMTP_URL.',
     no_recipients: 'The project has no addresses to notify yet.',
     mail_failed: 'The e-mail could not be sent.',
     insecure_connection:
-      'Signing in needs HTTPS here, as Logdock sets secure cookies. Use HTTPS, or set LOGDOCK_PUBLIC_URL to this http:// address.',
+      'Signing in needs HTTPS here, as zendiloWatch sets secure cookies. Use HTTPS, or set ZENDILOWATCH_PUBLIC_URL to this http:// address.',
     csrf_rejected: 'The request was refused. Reload the page.',
     forbidden: 'You may not do this.',
     not_found: 'This does not exist (any more).',

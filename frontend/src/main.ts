@@ -1,3 +1,4 @@
+import '@/shared/lib/legacy-storage'
 import '@/shared/styles/global.css'
 
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query'

@@ -118,7 +118,7 @@ describe('the profile page', () => {
       'ldt_abcd1234ef',
     )
     expect(document.body.textContent).toContain(
-      'claude mcp add --transport http logdock https://logs.example.com/mcp --header "Authorization: Bearer ldt_abcd1234ef"',
+      'claude mcp add --transport http zendilowatch https://logs.example.com/mcp --header "Authorization: Bearer ldt_abcd1234ef"',
     )
     expect(document.body.textContent).toContain('https://logs.example.com/api/v1/issues')
     button('Copy').click()

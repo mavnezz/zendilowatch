@@ -7,7 +7,7 @@ import en, { type Messages } from './en'
 
 export type Locale = 'de' | 'en'
 
-const STORAGE_KEY = 'logdock.locale'
+const STORAGE_KEY = 'zendilowatch.locale'
 
 /** English first; German once chosen, or when the browser asks for it. */
 export function detectLocale(

@@ -5,7 +5,7 @@ import type { components } from '@/shared/api/schema'
 
 export type Health = components['schemas']['Health']
 
-/** Whether Logdock can take data, refreshed every half minute. */
+/** Whether zendiloWatch can take data, refreshed every half minute. */
 export function useReadiness() {
   return useQuery({
     queryKey: ['system', 'ready'],

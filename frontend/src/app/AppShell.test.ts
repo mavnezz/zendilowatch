@@ -99,10 +99,10 @@ describe('the app shell', () => {
     useSessionStore().set(session())
     await flushPromises()
     await wrapper.find('button[aria-label="Collapse the sidebar"]').trigger('click')
-    expect(localStorage.getItem('logdock.sidebar')).toBe('collapsed')
+    expect(localStorage.getItem('zendilowatch.sidebar')).toBe('collapsed')
     expect(wrapper.find('a[title="Issues"]').exists()).toBe(true)
     await wrapper.find('button[aria-label="Expand the sidebar"]').trigger('click')
-    expect(localStorage.getItem('logdock.sidebar')).toBeNull()
+    expect(localStorage.getItem('zendilowatch.sidebar')).toBeNull()
     expect(wrapper.find('a[title="Issues"]').exists()).toBe(false)
   })
 

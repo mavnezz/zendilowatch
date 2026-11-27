@@ -3,7 +3,7 @@
 # the summary cargo-llvm-cov writes (just coverage-backend):
 #
 #   - all crates together: at least $total_min % of lines
-#   - every crate: at least $crate_min %, but logdockd, whose rest is the
+#   - every crate: at least $crate_min %, but zendilowatchd, whose rest is the
 #     glue of the binary (signals, logging)
 #   - the domain layers together: at least $domain_min %
 #
@@ -17,7 +17,7 @@ report=${1:?usage: $0 REPORT.json}
 total_min=92
 crate_min=85
 domain_min=97
-glue=(logdockd)
+glue=(zendilowatchd)
 
 summary=$(jq -r '
   .data[0] as $d
@@ -37,7 +37,7 @@ percent() { awk -F'\t' -v name="$1" '$1 == name { printf "%.1f", ($2 ? 100 * $3 
 below() { awk -v value="$1" -v min="$2" 'BEGIN { exit !(value < min) }'; }
 
 printf '%-28s %8s %8s\n' crate lines covered
-awk -F'\t' '$1 ~ /^logdock/ { printf "%-28s %8d %7.1f%%\n", $1, $2, ($2 ? 100 * $3 / $2 : 100) }' <<<"$summary"
+awk -F'\t' '$1 ~ /^zendilowatch/ { printf "%-28s %8d %7.1f%%\n", $1, $2, ($2 ? 100 * $3 / $2 : 100) }' <<<"$summary"
 
 failed=()
 total=$(percent total)
@@ -46,7 +46,7 @@ printf '%-28s %17s%%\n%-28s %17s%%\n' "all crates" "$total" "domain layers" "$do
 below "$total" "$total_min" && failed+=("all crates: $total % < $total_min %")
 below "$domain" "$domain_min" && failed+=("domain layers: $domain % < $domain_min %")
 while IFS=$'\t' read -r crate count covered; do
-    [[ $crate == logdock* ]] || continue
+    [[ $crate == zendilowatch* ]] || continue
     [[ " ${glue[*]} " == *" $crate "* ]] && continue
     value=$(awk -v c="$covered" -v n="$count" 'BEGIN { printf "%.1f", (n ? 100 * c / n : 100) }')
     below "$value" "$crate_min" && failed+=("$crate: $value % < $crate_min %")

@@ -11,18 +11,18 @@ publish = false
 
 [workspace.dependencies]
 # Internal crates. Which crate may depend on which is documented in
-# docs/architecture.md, section 9, and checked by logdock-architecture.
-logdock-api = { path = "crates/logdock-api" }
-logdock-identity = { path = "crates/logdock-identity" }
-logdock-infra = { path = "crates/logdock-infra" }
-logdock-issues = { path = "crates/logdock-issues" }
-logdock-monitors = { path = "crates/logdock-monitors" }
-logdock-performance = { path = "crates/logdock-performance" }
-logdock-kernel = { path = "crates/logdock-kernel" }
-logdock-logs = { path = "crates/logdock-logs" }
-logdock-projects = { path = "crates/logdock-projects" }
-logdock-retention = { path = "crates/logdock-retention" }
-logdock-sentry = { path = "crates/logdock-sentry" }
+# docs/architecture.md, section 9, and checked by zendilowatch-architecture.
+zendilowatch-api = { path = "crates/zendilowatch-api" }
+zendilowatch-identity = { path = "crates/zendilowatch-identity" }
+zendilowatch-infra = { path = "crates/zendilowatch-infra" }
+zendilowatch-issues = { path = "crates/zendilowatch-issues" }
+zendilowatch-monitors = { path = "crates/zendilowatch-monitors" }
+zendilowatch-performance = { path = "crates/zendilowatch-performance" }
+zendilowatch-kernel = { path = "crates/zendilowatch-kernel" }
+zendilowatch-logs = { path = "crates/zendilowatch-logs" }
+zendilowatch-projects = { path = "crates/zendilowatch-projects" }
+zendilowatch-retention = { path = "crates/zendilowatch-retention" }
+zendilowatch-sentry = { path = "crates/zendilowatch-sentry" }
 
 # Compression of stored error events (pure Rust backend).
 flate2 = "1"

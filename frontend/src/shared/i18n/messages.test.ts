@@ -42,7 +42,7 @@ describe('the translations', () => {
   it('word problems in the chosen language', () => {
     setLocale('de')
     expect(i18n.global.locale.value).toBe('de')
-    expect(problemMessage(new ApiProblem(0, 'network'))).toBe('Logdock ist nicht erreichbar.')
+    expect(problemMessage(new ApiProblem(0, 'network'))).toBe('zendiloWatch ist nicht erreichbar.')
     setLocale('en')
     expect(problemMessage(new ApiProblem(422, 'invalid_input', 'Name too long'))).toBe(
       'Name too long',

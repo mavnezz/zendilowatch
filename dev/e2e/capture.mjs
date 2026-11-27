@@ -1,14 +1,14 @@
-// Passes every request on to Logdock and keeps a copy of what was sent:
+// Passes every request on to zendiloWatch and keeps a copy of what was sent:
 // dev/captured/<n>-<kinds>.envelope (decompressed) and a .json with the
 // request's method, path and headers. Real SDK payloads, for the parser's
-// fixtures (backend/crates/logdock-sentry/tests/fixtures).
+// fixtures (backend/crates/zendilowatch-sentry/tests/fixtures).
 
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { join } from 'node:path'
 import { brotliDecompressSync, gunzipSync, inflateSync } from 'node:zlib'
 
-const upstream = process.env.UPSTREAM ?? 'http://logdock:8080'
+const upstream = process.env.UPSTREAM ?? 'http://zendilowatch:8080'
 const out = process.env.OUT ?? '/captured'
 mkdirSync(out, { recursive: true })
 let count = 0

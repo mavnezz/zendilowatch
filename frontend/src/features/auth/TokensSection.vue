@@ -30,10 +30,10 @@ const created = ref<CreatedToken | null>(null)
 const revoking = ref<number | null>(null)
 const copied = ref<string | null>(null)
 
-/** How Claude Code is told about Logdock's MCP server. */
+/** How Claude Code is told about zendiloWatch's MCP server. */
 const claudeCommand = computed(() =>
   created.value
-    ? `claude mcp add --transport http logdock ${created.value.mcp_url} --header "Authorization: Bearer ${created.value.secret}"`
+    ? `claude mcp add --transport http zendilowatch ${created.value.mcp_url} --header "Authorization: Bearer ${created.value.secret}"`
     : '',
 )
 const curlCommand = computed(() =>

@@ -1,4 +1,4 @@
-// What a Laravel app needs to send to Logdock (docs/architecture.md, 8).
+// What a Laravel app needs to send to zendiloWatch (docs/architecture.md, 8).
 
 /**
  * The `.env` lines for one container of an app. `environment`: the key's one
@@ -8,7 +8,7 @@ export function laravelEnv(dsn: string, environment: string | null): string {
   return [
     `SENTRY_LARAVEL_DSN=${dsn}`,
     environment === null
-      ? '# The stage: APP_ENV, or SENTRY_ENVIRONMENT if set; Logdock adds it when new.'
+      ? '# The stage: APP_ENV, or SENTRY_ENVIRONMENT if set; zendiloWatch adds it when new.'
       : `SENTRY_ENVIRONMENT=${environment}`,
     'SENTRY_RELEASE=<release-or-commit>',
     'SENTRY_SEND_DEFAULT_PII=false',

@@ -22,7 +22,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Container Metadata (Logdock)
+    | Container Metadata (zendiloWatch)
     |--------------------------------------------------------------------------
     |
     | Which container wrote an entry: set per container, the same for an
@@ -70,7 +70,7 @@ return [
         'stack' => [
             'driver' => 'stack',
             'channels' => explode(',', (string) env('LOG_STACK', 'single')),
-            // A channel that fails (Logdock unreachable) must not break the
+            // A channel that fails (zendiloWatch unreachable) must not break the
             // code that logged.
             'ignore_exceptions' => true,
         ],
@@ -143,7 +143,7 @@ return [
             'replace_placeholders' => true,
         ],
 
-        // Log entries to Logdock through the Sentry SDK; needs
+        // Log entries to zendiloWatch through the Sentry SDK; needs
         // SENTRY_ENABLE_LOGS=true.
         'sentry_logs' => [
             'driver' => 'sentry_logs',
@@ -152,7 +152,7 @@ return [
         ],
 
         // Buffered mode (docs/forwarders.md): Monolog's JSON lines in daily
-        // files, which Vector or Fluent Bit ship to Logdock.
+        // files, which Vector or Fluent Bit ship to zendiloWatch.
         'json' => [
             'driver' => 'daily',
             'path' => env('LOG_JSON_PATH', storage_path('logs/laravel.json')),

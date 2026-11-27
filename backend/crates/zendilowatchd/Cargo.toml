@@ -1,0 +1,36 @@
+[package]
+name = "zendilowatchd"
+description = "zendiloWatch's server: the composition root"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+zendilowatch-api.workspace = true
+zendilowatch-identity.workspace = true
+zendilowatch-infra.workspace = true
+zendilowatch-issues.workspace = true
+zendilowatch-kernel.workspace = true
+zendilowatch-logs.workspace = true
+zendilowatch-monitors.workspace = true
+zendilowatch-performance.workspace = true
+zendilowatch-projects.workspace = true
+zendilowatch-retention.workspace = true
+anyhow.workspace = true
+axum.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+flate2.workspace = true
+http-body-util.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+tower.workspace = true
+
+[lints]
+workspace = true

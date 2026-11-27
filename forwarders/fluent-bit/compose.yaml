@@ -15,11 +15,11 @@ services:
     restart: unless-stopped
     command: ["/fluent-bit/bin/fluent-bit", "-c", "/config/fluent-bit.yaml"]
     environment:
-      LOGDOCK_HOST_NAME: ${LOGDOCK_HOST_NAME:?the host name of Logdock, e.g. logdock.example.com}
-      LOGDOCK_PORT: ${LOGDOCK_PORT:-443}
-      LOGDOCK_TLS: ${LOGDOCK_TLS:-on}
-      LOGDOCK_KEY: ${LOGDOCK_FORWARDER_KEY:?an ingest key of this stage}
-      LOGDOCK_HOST: ${LOGDOCK_HOST:-docker-host}
+      ZENDILOWATCH_HOST_NAME: ${ZENDILOWATCH_HOST_NAME:?the host name of zendiloWatch, e.g. zendilowatch.example.com}
+      ZENDILOWATCH_PORT: ${ZENDILOWATCH_PORT:-443}
+      ZENDILOWATCH_TLS: ${ZENDILOWATCH_TLS:-on}
+      ZENDILOWATCH_KEY: ${ZENDILOWATCH_FORWARDER_KEY:?an ingest key of this stage}
+      ZENDILOWATCH_HOST: ${ZENDILOWATCH_HOST:-docker-host}
     ports:
       # The Docker daemon connects here for the logging driver.
       - "127.0.0.1:24224:24224"

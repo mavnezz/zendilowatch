@@ -1,12 +1,12 @@
 # Laravel
 
-How a Laravel app sends its logs and errors to Logdock. Everything here is set
+How a Laravel app sends its logs and errors to zendiloWatch. Everything here is set
 up in the test app (`dev/laravel`) and checked by `just e2e` (see
 [testing.md](testing.md#end-to-end)), with Laravel 13.43, PHP 8.4,
 sentry/sentry-laravel 4.30.0 and sentry/sentry 4.37.1.
 
-The app uses Sentry's SDK. Logdock speaks the protocol of Sentry's ingest
-endpoint; nothing of Logdock is installed in the app. An app that sends to
+The app uses Sentry's SDK. zendiloWatch speaks the protocol of Sentry's ingest
+endpoint; nothing of zendiloWatch is installed in the app. An app that sends to
 Bugsink or Sentry today only changes its DSN.
 
 ## 1. The SDK
@@ -29,11 +29,11 @@ use Sentry\Laravel\Integration;
 ## 2. `.env`
 
 The same for every container and stage of an app, except the last two lines.
-The DSN comes from the project's *Keys* tab in Logdock: as with Sentry and
+The DSN comes from the project's *Keys* tab in zendiloWatch: as with Sentry and
 Bugsink, one DSN serves every stage.
 
 ```dotenv
-SENTRY_LARAVEL_DSN=https://<key>@logdock.example.com/<project-id>
+SENTRY_LARAVEL_DSN=https://<key>@zendilowatch.example.com/<project-id>
 SENTRY_RELEASE=<release-or-commit>
 SENTRY_SEND_DEFAULT_PII=false
 # Without it, the SDK sends errors only, no log entries.
@@ -48,12 +48,12 @@ LOG_SERVER=docker-host-02
 ```
 
 The stage is what the SDK sends as `environment`: `APP_ENV`, or
-`SENTRY_ENVIRONMENT` if set. A stage Logdock has not seen is added to the
+`SENTRY_ENVIRONMENT` if set. A stage zendiloWatch has not seen is added to the
 project with its first data, so `dev`, `qa` and `production` appear by
 themselves (up to 50 per project; names of letters, digits, `.`, `_` and `-`).
 A key can also be kept to one stage (*Keys* tab): it then refuses data of
 other stages, and the project's *Overview* counts them as *wrong stage*.
-`SENTRY_LOG_LEVEL` decides what goes to Logdock; entries below it stay in the
+`SENTRY_LOG_LEVEL` decides what goes to zendiloWatch; entries below it stay in the
 local channel.
 
 ## 3. `config/logging.php`
@@ -124,14 +124,14 @@ SENTRY_TRACES_SAMPLE_RATE=0.2
 SENTRY_CRONS_MONITOR_SCHEDULED_TASKS=true
 ```
 
-With a rate below 1, Logdock counts each measured request as 1/rate requests,
+With a rate below 1, zendiloWatch counts each measured request as 1/rate requests,
 so counts are estimates; durations and percentiles stay real. Every measured
 request costs the SDK one more send at its end.
 
 ## 4. `config/sentry.php`
 
 The SDK waits up to 2 s to connect and 5 s in total for each send. Lower, a
-slow Logdock holds a PHP worker less long:
+slow zendiloWatch holds a PHP worker less long:
 
 ```php
 'http_connect_timeout' => (float) env('SENTRY_HTTP_CONNECT_TIMEOUT', 0.5),
@@ -140,7 +140,7 @@ slow Logdock holds a PHP worker less long:
 
 ## 5. The containers
 
-Logdock shows an entry's *container* as the SDK names the server: the
+zendiloWatch shows an entry's *container* as the SDK names the server: the
 container's hostname, which Docker sets to the container ID. A hostname per
 container makes it readable:
 
@@ -156,7 +156,7 @@ services:
 
 - `php artisan sentry:test` sends a test exception: it shows up under
   *Issues*.
-- `Log::info('Hello Logdock')` in `php artisan tinker` shows up under *Logs*
+- `Log::info('Hello zendiloWatch')` in `php artisan tinker` shows up under *Logs*
   when the command ends.
 - The project's *Overview* shows what arrived and what was refused, and why.
 
@@ -187,7 +187,7 @@ services:
   or times out.
 - **Scheduled tasks** show up with their first run, under their name
   (`scheduled_` dropped). The time zone is the scheduler's (`APP_TIMEZONE` or
-  `->timezone()`); Logdock reads the crontab in it, summer time included. A
+  `->timezone()`); zendiloWatch reads the crontab in it, summer time included. A
   task removed from the schedule stays until it is deleted on its page.
 - **What is measured** per request: the request itself, its SQL statements
   (with their values replaced), outgoing HTTP requests by host, and cache

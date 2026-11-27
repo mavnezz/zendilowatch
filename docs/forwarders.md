@@ -2,7 +2,7 @@
 
 Logs that Sentry's SDK does not send: what containers write to stdout and
 stderr (Nginx, PHP-FPM, `queue:work`, …), and Laravel's own logs in
-*buffered* mode. A forwarder sends them to Logdock's NDJSON endpoint
+*buffered* mode. A forwarder sends them to zendiloWatch's NDJSON endpoint
 (`POST /api/v1/ingest/logs`, [architecture.md](architecture.md), 3.3). None of
 this is required: the SDK alone covers Laravel's logs and errors
 ([laravel.md](laravel.md)).
@@ -21,9 +21,9 @@ choose the stage, label it `vector` or `fluent-bit`): the project's
 *Overview* then shows what each sent. With a key of all stages, lines go to
 the stage their `environment` field names, and to `production` without one.
 
-Logdock answers the NDJSON endpoint after the commit. Both forwarders retry
+zendiloWatch answers the NDJSON endpoint after the commit. Both forwarders retry
 until they get a 2xx answer and keep what waits on disk (Vector: at least
-256 MiB, Fluent Bit: up to 256 MiB here), so nothing is lost while Logdock is
+256 MiB, Fluent Bit: up to 256 MiB here), so nothing is lost while zendiloWatch is
 away, but a line may arrive twice.
 
 ## What arrives
@@ -34,7 +34,7 @@ away, but a line may arrive twice.
 | time | the container runtime's, or Monolog's `datetime` |
 | level | Monolog's level; Nginx: 5xx `error`, 4xx `warn`, others `info`, its error log by its severity; otherwise stderr `error`, stdout `info` |
 | service | the compose service (`com.docker.compose.service`), or Monolog's `extra.service` |
-| container, host | the container's name; `LOGDOCK_HOST` |
+| container, host | the container's name; `ZENDILOWATCH_HOST` |
 | attributes | `stream`, `image`; for Nginx `status`, `method`, `path`, `client`, `size`, `referer`, `agent`; for Monolog its `context` and `extra` |
 
 The project's redaction rules apply as to everything else; query strings
@@ -50,22 +50,22 @@ would arrive twice. Forward the output of containers that are not Laravel
 [`forwarders/vector/vector.yaml`](../forwarders/vector/vector.yaml) and
 [`compose.yaml`](../forwarders/vector/compose.yaml) beside it. Vector reads
 the output of the containers of its compose project that carry the label
-`logdock.forward: "true"`, through the Docker API (the socket is mounted
+`zendilowatch.forward: "true"`, through the Docker API (the socket is mounted
 read-only):
 
 ```yaml
 services:
   nginx:
     labels:
-      logdock.forward: "true"
+      zendilowatch.forward: "true"
 ```
 
 ```bash
 # .env of the app's stage
 COMPOSE_PROJECT_NAME=orders-production
-LOGDOCK_URL=https://logdock.example.com
-LOGDOCK_FORWARDER_KEY=<key>
-LOGDOCK_HOST=docker-host-02
+ZENDILOWATCH_URL=https://zendilowatch.example.com
+ZENDILOWATCH_FORWARDER_KEY=<key>
+ZENDILOWATCH_HOST=docker-host-02
 
 docker compose -f compose.yaml -f forwarders/vector/compose.yaml up -d
 ```
@@ -94,14 +94,14 @@ services:
 ```
 
 `fluentd-async` lets the container start while Fluent Bit is not up yet.
-`LOGDOCK_HOST_NAME`, `LOGDOCK_PORT` (443) and `LOGDOCK_TLS` (`on`) name
-Logdock. Fluent Bit leaves the level unset for stdout (Logdock reads `info`)
+`ZENDILOWATCH_HOST_NAME`, `ZENDILOWATCH_PORT` (443) and `ZENDILOWATCH_TLS` (`on`) name
+zendiloWatch. Fluent Bit leaves the level unset for stdout (zendiloWatch reads `info`)
 and sets `error` for stderr; Nginx's access log is parsed into fields but its
 status does not set a level, as with Vector.
 
 ## Buffered mode
 
-The SDK sends Laravel's log entries once and does not retry: when Logdock is
+The SDK sends Laravel's log entries once and does not retry: when zendiloWatch is
 down, they are lost (architecture.md, 3.6). In buffered mode Laravel writes
 Monolog's JSON lines to a file instead, and the forwarder ships them with its
 retries and its disk buffer. Errors and transactions still go through the

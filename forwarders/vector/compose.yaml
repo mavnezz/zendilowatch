@@ -4,8 +4,8 @@
 #
 #   docker compose -p orders-production -f compose.yaml -f forwarders/vector/compose.yaml up -d
 #
-# Containers whose output Logdock should get carry the label
-# `logdock.forward: "true"`. Laravel's JSON log files are read from the
+# Containers whose output zendiloWatch should get carry the label
+# `zendilowatch.forward: "true"`. Laravel's JSON log files are read from the
 # volume `laravel-logs`, which the app mounts at storage/logs.
 services:
   vector:
@@ -15,10 +15,10 @@ services:
       # Vector reads ${...} in its configuration only when allowed to; the
       # configuration is this repository's, no event data is interpolated.
       VECTOR_DANGEROUSLY_ALLOW_ENV_VAR_INTERPOLATION: "true"
-      LOGDOCK_URL: ${LOGDOCK_URL:?the address of Logdock, e.g. https://logdock.example.com}
-      LOGDOCK_KEY: ${LOGDOCK_FORWARDER_KEY:?an ingest key of this stage}
-      LOGDOCK_STACK: ${COMPOSE_PROJECT_NAME:?the compose project name}
-      LOGDOCK_HOST: ${LOGDOCK_HOST:-docker-host}
+      ZENDILOWATCH_URL: ${ZENDILOWATCH_URL:?the address of zendiloWatch, e.g. https://zendilowatch.example.com}
+      ZENDILOWATCH_KEY: ${ZENDILOWATCH_FORWARDER_KEY:?an ingest key of this stage}
+      ZENDILOWATCH_STACK: ${COMPOSE_PROJECT_NAME:?the compose project name}
+      ZENDILOWATCH_HOST: ${ZENDILOWATCH_HOST:-docker-host}
       LARAVEL_LOGS: /laravel-logs
     volumes:
       - ./forwarders/vector/vector.yaml:/etc/vector/vector.yaml:ro

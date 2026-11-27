@@ -1,8 +1,8 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Logdock API",
-    "description": "API of Logdock's web interface.",
+    "title": "zendiloWatch API",
+    "description": "API of zendiloWatch's web interface.",
     "license": {
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
@@ -2817,7 +2817,7 @@
         "tags": [
           "system"
         ],
-        "summary": "Logdock can take data: the database answers, there is free space, and no\nwriter has stalled.",
+        "summary": "zendiloWatch can take data: the database answers, there is free space, and no\nwriter has stalled.",
         "operationId": "ready",
         "responses": {
           "200": {
@@ -3266,7 +3266,7 @@
         "properties": {
           "mcp_url": {
             "type": "string",
-            "description": "Logdock's MCP endpoint, for `claude mcp add`."
+            "description": "zendiloWatch's MCP endpoint, for `claude mcp add`."
           },
           "secret": {
             "type": "string",
@@ -3637,7 +3637,7 @@
             "items": {
               "type": "string"
             },
-            "description": "What keeps Logdock from taking data: `database_unavailable`,\n`low_disk`, `writer_stalled`."
+            "description": "What keeps zendiloWatch from taking data: `database_unavailable`,\n`low_disk`, `writer_stalled`."
           },
           "status": {
             "type": "string",
@@ -3781,7 +3781,7 @@
           "skipped": {
             "type": "integer",
             "format": "int64",
-            "description": "Items of kinds Logdock does not keep.",
+            "description": "Items of kinds zendiloWatch does not keep.",
             "minimum": 0
           }
         }
@@ -3803,7 +3803,7 @@
         "properties": {
           "category": {
             "type": "string",
-            "description": "`error`, or `performance`: a problem Logdock found in a trace (an\nN+1 query, a slow query, request or job)."
+            "description": "`error`, or `performance`: a problem zendiloWatch found in a trace (an\nN+1 query, a slow query, request or job)."
           },
           "count": {
             "type": "integer",
@@ -5174,7 +5174,7 @@
         "properties": {
           "code": {
             "type": "string",
-            "description": "The code Logdock wrote to its log at the start."
+            "description": "The code zendiloWatch wrote to its log at the start."
           },
           "email": {
             "type": "string"
@@ -5202,7 +5202,7 @@
         "properties": {
           "needed": {
             "type": "boolean",
-            "description": "No account exists yet: the first administrator is to be created with\nthe setup code from Logdock's log."
+            "description": "No account exists yet: the first administrator is to be created with\nthe setup code from zendiloWatch's log."
           }
         }
       },
@@ -5621,7 +5621,7 @@
           },
           "name": {
             "type": "string",
-            "description": "A route as Logdock names it (`POST /payments`) or a job's class."
+            "description": "A route as zendiloWatch names it (`POST /payments`) or a job's class."
           }
         }
       },
@@ -5932,8 +5932,8 @@
       "session": {
         "type": "apiKey",
         "in": "cookie",
-        "name": "__Host-logdock_session",
-        "description": "Set by sign-in or setup. Named `logdock_session` where secure cookies are off."
+        "name": "__Host-zendilowatch_session",
+        "description": "Set by sign-in or setup. Named `zendilowatch_session` where secure cookies are off."
       },
       "token": {
         "type": "http",

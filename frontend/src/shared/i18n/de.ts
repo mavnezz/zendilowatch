@@ -2,7 +2,7 @@ import type { Messages } from './en'
 
 const de: Messages = {
   app: {
-    name: 'Logdock',
+    name: 'zendiloWatch',
     tagline: 'Logs, Fehler und Monitoring für deine Laravel-Apps',
   },
   common: {
@@ -467,18 +467,18 @@ const de: Messages = {
     passwordRule: 'Mindestens 10 Zeichen.',
   },
   setup: {
-    title: 'Logdock einrichten',
+    title: 'zendiloWatch einrichten',
     description:
       'Lege den ersten Administrator an. Alle anderen lädst du später auf der Seite „Konten“ ein.',
     code: 'Einrichtungscode',
     codeHint:
-      'Logdock hat ihn beim Start ins Log geschrieben: docker compose logs logdock | grep setup_code',
+      'zendiloWatch hat ihn beim Start ins Log geschrieben: docker compose logs zendilowatch | grep setup_code',
     submit: 'Administrator anlegen',
   },
   tokens: {
     title: 'API-Tokens',
     description:
-      'Programme lesen Logdock in deinem Namen: Skripte über die API, Claude über MCP. Ein Token liest alles, was du lesen darfst; mit „Lesen und bearbeiten“ löst, pausiert und öffnet er auch Issues. Sonst nichts.',
+      'Programme lesen zendiloWatch in deinem Namen: Skripte über die API, Claude über MCP. Ein Token liest alles, was du lesen darfst; mit „Lesen und bearbeiten“ löst, pausiert und öffnet er auch Issues. Sonst nichts.',
     create: 'Neuer Token',
     name: 'Name',
     nameHint: 'Wofür er ist, z. B. claude auf meinem Laptop.',
@@ -498,7 +498,7 @@ const de: Messages = {
     token: 'Token',
     claude: 'Claude Code',
     claudeHint:
-      'Bindet Logdock als MCP-Server ein. Claude sucht dann in Logs, liest Issues mit Stacktrace, folgt Traces und schaut in die Performance.',
+      'Bindet zendiloWatch als MCP-Server ein. Claude sucht dann in Logs, liest Issues mit Stacktrace, folgt Traces und schaut in die Performance.',
     api: 'API',
     apiHint:
       'Die API ist unter /api/v1/openapi.json beschrieben; der Token gehört in jede Anfrage.',
@@ -530,7 +530,7 @@ const de: Messages = {
       'Optional, durch Kommas getrennt, so wie die App sie nennt (APP_ENV). Stages erscheinen auch von selbst mit ihren ersten Daten.',
     created: 'Angelegt',
     empty: 'Noch kein Projekt',
-    emptyHint: 'Lege für jede Anwendung, die an Logdock sendet, ein Projekt an.',
+    emptyHint: 'Lege für jede Anwendung, die an zendiloWatch sendet, ein Projekt an.',
     detailDescription: 'Stages, Ingest-Schlüssel und was zuletzt angekommen ist.',
     newEnvironment: 'Neue Stage, z. B. staging',
     removeEnvironment: 'Stage {name} entfernen',
@@ -578,12 +578,12 @@ const de: Messages = {
     noLimit: 'keins',
     ofLimit: '{share} % des Limits belegt',
     free: 'Frei auf der Platte',
-    reserve: 'unter {size} nimmt Logdock nichts mehr an',
+    reserve: 'unter {size} nimmt zendiloWatch nichts mehr an',
     perDayAverage: 'Pro Tag',
     settles: 'pendelt sich bei etwa {size} ein',
     noForecast: 'bekannt nach dem ersten vollen Tag',
     diskFull:
-      'Bei dieser Rate ist die Platte in {n} Tag bis auf die Reserve voll, dann nimmt Logdock nichts mehr an. Aufbewahrung senken oder Platz schaffen. | Bei dieser Rate ist die Platte in {n} Tagen bis auf die Reserve voll, dann nimmt Logdock nichts mehr an. Aufbewahrung senken oder Platz schaffen.',
+      'Bei dieser Rate ist die Platte in {n} Tag bis auf die Reserve voll, dann nimmt zendiloWatch nichts mehr an. Aufbewahrung senken oder Platz schaffen. | Bei dieser Rate ist die Platte in {n} Tagen bis auf die Reserve voll, dann nimmt zendiloWatch nichts mehr an. Aufbewahrung senken oder Platz schaffen.',
     limitReached:
       'Bei dieser Rate ist das Speicherlimit in {n} Tag erreicht; ab dann werden die ältesten Tage vor ihrer Zeit gelöscht. | Bei dieser Rate ist das Speicherlimit in {n} Tagen erreicht; ab dann werden die ältesten Tage vor ihrer Zeit gelöscht.',
     perDay: 'Pro Empfangstag',
@@ -661,7 +661,7 @@ const de: Messages = {
   accounts: {
     title: 'Konten',
     description:
-      'Wer Logdock nutzen darf. Mitglieder lesen alles und lösen Issues; Administratoren verwalten außerdem.',
+      'Wer zendiloWatch nutzen darf. Mitglieder lesen alles und lösen Issues; Administratoren verwalten außerdem.',
     create: 'Neues Konto',
     role: 'Rolle',
     roleHint: 'Administratoren verwalten Projekte, Schlüssel und Konten.',
@@ -688,11 +688,11 @@ const de: Messages = {
     outcomes: { success: 'erledigt', failure: 'fehlgeschlagen', denied: 'verweigert' },
   },
   problems: {
-    network: 'Logdock ist nicht erreichbar.',
+    network: 'zendiloWatch ist nicht erreichbar.',
     unknown: 'Etwas ist schiefgegangen.',
     invalid_credentials: 'E-Mail-Adresse oder Passwort falsch.',
     too_many_attempts: 'Zu viele Versuche. Versuche es in ein paar Minuten erneut.',
-    setup_completed: 'Logdock ist schon eingerichtet. Melde dich stattdessen an.',
+    setup_completed: 'zendiloWatch ist schon eingerichtet. Melde dich stattdessen an.',
     invalid_setup_code: 'Der Einrichtungscode ist falsch.',
     email_taken: 'Es gibt schon ein Konto mit dieser E-Mail-Adresse.',
     last_admin: 'Mindestens ein aktiver Administrator muss bleiben.',
@@ -701,11 +701,11 @@ const de: Messages = {
     name_taken: 'Es gibt schon ein Projekt mit diesem Namen.',
     environment_taken: 'Das Projekt hat schon eine Stage mit diesem Namen.',
     environment_in_use: 'Die Stage hat noch Schlüssel. Widerrufe sie zuerst.',
-    mail_not_configured: 'Kein Mailserver eingerichtet: Setze LOGDOCK_SMTP_URL.',
+    mail_not_configured: 'Kein Mailserver eingerichtet: Setze ZENDILOWATCH_SMTP_URL.',
     no_recipients: 'Das Projekt hat noch keine Adressen für Benachrichtigungen.',
     mail_failed: 'Die E-Mail konnte nicht gesendet werden.',
     insecure_connection:
-      'Die Anmeldung braucht hier HTTPS, weil Logdock sichere Cookies setzt. Nutze HTTPS oder setze LOGDOCK_PUBLIC_URL auf diese http://-Adresse.',
+      'Die Anmeldung braucht hier HTTPS, weil zendiloWatch sichere Cookies setzt. Nutze HTTPS oder setze ZENDILOWATCH_PUBLIC_URL auf diese http://-Adresse.',
     csrf_rejected: 'Die Anfrage wurde abgewiesen. Lade die Seite neu.',
     forbidden: 'Das darfst du nicht.',
     not_found: 'Das gibt es nicht (mehr).',

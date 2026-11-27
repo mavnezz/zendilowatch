@@ -33,13 +33,13 @@ const zones = [
 
 export default defineConfigWithVueTs(
   {
-    name: 'logdock/ignores',
+    name: 'zendilowatch/ignores',
     ignores: ['dist/', 'public/', 'coverage/', 'src/shared/api/schema.d.ts'],
   },
   pluginVue.configs['flat/recommended'],
   vueTsConfigs.recommendedTypeChecked,
   {
-    name: 'logdock/vue',
+    name: 'zendilowatch/vue',
     rules: {
       // Optional props in TypeScript are explicitly `undefined`; a default adds nothing.
       'vue/require-default-prop': 'off',
@@ -47,12 +47,12 @@ export default defineConfigWithVueTs(
   },
   {
     // UI building blocks deliberately have short names, like the elements they wrap.
-    name: 'logdock/ui-names',
+    name: 'zendilowatch/ui-names',
     files: ['src/shared/ui/**/*.vue'],
     rules: { 'vue/multi-word-component-names': 'off' },
   },
   {
-    name: 'logdock/boundaries',
+    name: 'zendilowatch/boundaries',
     files: ['src/**/*.{ts,vue}'],
     plugins: { 'import-x': importX },
     settings: {

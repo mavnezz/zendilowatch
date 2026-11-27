@@ -743,7 +743,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Logdock can take data: the database answers, there is free space, and no
+         * zendiloWatch can take data: the database answers, there is free space, and no
          *     writer has stalled.
          */
         get: operations["ready"];
@@ -890,7 +890,7 @@ export interface components {
             secret: string;
         };
         CreatedToken: {
-            /** @description Logdock's MCP endpoint, for `claude mcp add`. */
+            /** @description zendiloWatch's MCP endpoint, for `claude mcp add`. */
             mcp_url: string;
             /** @description The token itself, shown this once. */
             secret: string;
@@ -996,7 +996,7 @@ export interface components {
         };
         Health: {
             /**
-             * @description What keeps Logdock from taking data: `database_unavailable`,
+             * @description What keeps zendiloWatch from taking data: `database_unavailable`,
              *     `low_disk`, `writer_stalled`.
              */
             problems?: string[];
@@ -1050,13 +1050,13 @@ export interface components {
             };
             /**
              * Format: int64
-             * @description Items of kinds Logdock does not keep.
+             * @description Items of kinds zendiloWatch does not keep.
              */
             skipped: number;
         };
         Issue: {
             /**
-             * @description `error`, or `performance`: a problem Logdock found in a trace (an
+             * @description `error`, or `performance`: a problem zendiloWatch found in a trace (an
              *     N+1 query, a slow query, request or job).
              */
             category: string;
@@ -1498,7 +1498,7 @@ export interface components {
             retention?: components["schemas"]["Retention"][];
         };
         SetupRequest: {
-            /** @description The code Logdock wrote to its log at the start. */
+            /** @description The code zendiloWatch wrote to its log at the start. */
             code: string;
             email: string;
             locale?: string | null;
@@ -1508,7 +1508,7 @@ export interface components {
         SetupStatus: {
             /**
              * @description No account exists yet: the first administrator is to be created with
-             *     the setup code from Logdock's log.
+             *     the setup code from zendiloWatch's log.
              */
             needed: boolean;
         };
@@ -1676,7 +1676,7 @@ export interface components {
              * @description Milliseconds; 0 turns it off for this one.
              */
             ms: number;
-            /** @description A route as Logdock names it (`POST /payments`) or a job's class. */
+            /** @description A route as zendiloWatch names it (`POST /payments`) or a job's class. */
             name: string;
         };
         Token: {

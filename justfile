@@ -37,7 +37,7 @@ coverage: coverage-backend coverage-web
 coverage-backend:
     mkdir -p ../dev/coverage
     cargo llvm-cov --workspace --locked --json --summary-only \
-        --ignore-filename-regex 'logdockd/src/main\.rs' \
+        --ignore-filename-regex 'zendilowatchd/src/main\.rs' \
         --output-path ../dev/coverage/backend.json
     ../scripts/coverage-check.sh ../dev/coverage/backend.json
 
@@ -55,18 +55,18 @@ coverage-web:
 # interface comes from `just web-dev` on http://localhost:5173
 [working-directory: 'backend']
 dev:
-    LOGDOCK_DATA_DIR=../dev/data LOGDOCK_WEB_DIR= LOGDOCK_LISTEN=127.0.0.1:8080 \
-    LOGDOCK_PUBLIC_URL=http://localhost:5173 LOGDOCK_LOG_FORMAT=text LOGDOCK_MIN_FREE_DISK=100MB \
-        cargo run -p logdockd
+    ZENDILOWATCH_DATA_DIR=../dev/data ZENDILOWATCH_WEB_DIR= ZENDILOWATCH_LISTEN=127.0.0.1:8080 \
+    ZENDILOWATCH_PUBLIC_URL=http://localhost:5173 ZENDILOWATCH_LOG_FORMAT=text ZENDILOWATCH_MIN_FREE_DISK=100MB \
+        cargo run -p zendilowatchd
 
 # Print the OpenAPI document
 [working-directory: 'backend']
 openapi:
-    @cargo run -q -p logdockd -- openapi
+    @cargo run -q -p zendilowatchd -- openapi
 
 # Regenerate frontend/openapi.json and the TypeScript API types from the backend
 api-types:
-    cd backend && cargo run -q -p logdockd -- openapi > ../frontend/openapi.json
+    cd backend && cargo run -q -p zendilowatchd -- openapi > ../frontend/openapi.json
     cd frontend && npm run -s gen:api
 
 # Fail if frontend/openapi.json or the TypeScript API types are stale
@@ -75,7 +75,7 @@ api-check:
     set -euo pipefail
     tmp=$(mktemp -d)
     trap 'rm -rf "$tmp"' EXIT
-    (cd backend && cargo run -q -p logdockd -- openapi) > "$tmp/openapi.json"
+    (cd backend && cargo run -q -p zendilowatchd -- openapi) > "$tmp/openapi.json"
     diff -u frontend/openapi.json "$tmp/openapi.json"
     (cd frontend && npx openapi-typescript "$tmp/openapi.json" -o "$tmp/schema.d.ts" > /dev/null)
     diff -u frontend/src/shared/api/schema.d.ts "$tmp/schema.d.ts"
@@ -103,11 +103,11 @@ web-check:
     npm run -s test:coverage
     npm run -s build
 
-# Build the Docker image as logdock:local
+# Build the Docker image as zendilowatch:local
 image:
-    docker build -f docker/Dockerfile -t logdock:local .
+    docker build -f docker/Dockerfile -t zendilowatch:local .
 
-# Start Logdock with Docker Compose (compose.yaml), building the image
+# Start zendiloWatch with Docker Compose (compose.yaml), building the image
 up:
     docker compose up -d --build
 
@@ -116,6 +116,6 @@ up:
 e2e *args:
     node dev/e2e/run.mjs {{args}}
 
-# Logdock, the Laravel test app and Mailpit in Docker, left running
+# zendiloWatch, the Laravel test app and Mailpit in Docker, left running
 dev-stack:
     node dev/e2e/run.mjs --keep

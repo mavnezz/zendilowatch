@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Route;
 
 // What the end-to-end check (dev/e2e/run.mjs) asks of the app.
 
-Route::get('/', fn () => 'Logdock test app');
+Route::get('/', fn () => 'zendiloWatch test app');
 
 Route::get('/scenario/log', function () {
     Log::debug('Debug detail that stays below SENTRY_LOG_LEVEL');
@@ -45,7 +45,7 @@ Route::get('/scenario/handled', function () {
 Route::get('/scenario/work', function () {
     $orders = DB::select('select ? as id, ? as total', [42, 1999]);
     $rate = Cache::remember('exchange-rate', 60, fn () => 1.08);
-    $health = Http::timeout(2)->get('http://logdock:8080/health/live')->status();
+    $health = Http::timeout(2)->get('http://zendilowatch:8080/health/live')->status();
 
     return ['orders' => count($orders), 'rate' => $rate, 'health' => $health];
 });

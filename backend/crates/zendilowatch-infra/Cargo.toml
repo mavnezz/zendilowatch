@@ -1,0 +1,39 @@
+[package]
+name = "zendilowatch-infra"
+description = "Secondary adapters of zendiloWatch: implementations of the contexts' ports"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+flate2.workspace = true
+zendilowatch-identity.workspace = true
+zendilowatch-issues.workspace = true
+zendilowatch-kernel.workspace = true
+zendilowatch-logs.workspace = true
+zendilowatch-monitors.workspace = true
+zendilowatch-performance.workspace = true
+zendilowatch-projects.workspace = true
+zendilowatch-retention.workspace = true
+argon2.workspace = true
+async-trait.workspace = true
+getrandom.workspace = true
+jiff.workspace = true
+lettre.workspace = true
+rustix.workspace = true
+serde.workspace = true
+# Keeps attributes in the order clients wrote them.
+serde_json = { workspace = true, features = ["preserve_order"] }
+sha2.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

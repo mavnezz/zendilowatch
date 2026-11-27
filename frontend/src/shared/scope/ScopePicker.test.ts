@@ -24,7 +24,7 @@ describe('the project and stage picker', () => {
     const scope = useScopeStore()
     expect([scope.project, scope.environment]).toEqual([3, 2])
     await flushPromises()
-    expect(JSON.parse(localStorage.getItem('logdock.scope')!)).toEqual({
+    expect(JSON.parse(localStorage.getItem('zendilowatch.scope')!)).toEqual({
       project: 3,
       environment: 2,
     })

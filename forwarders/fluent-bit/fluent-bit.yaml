@@ -1,20 +1,20 @@
 # Fluent Bit for one app and stage (docs/forwarders.md): what containers
 # write to stdout and stderr, through Docker's fluentd logging driver, and
-# Laravel's JSON log files (buffered mode), to Logdock's NDJSON endpoint.
+# Laravel's JSON log files (buffered mode), to zendiloWatch's NDJSON endpoint.
 # Its key decides the project and stage of everything it sends.
 #
 # Environment:
-#   LOGDOCK_HOST_NAME  logdock.example.com
-#   LOGDOCK_PORT       443
-#   LOGDOCK_TLS        on (off only for a Logdock on the same machine)
-#   LOGDOCK_KEY        an ingest key of the app's stage
-#   LOGDOCK_HOST       the Docker host's name, for the entries' host
+#   ZENDILOWATCH_HOST_NAME  zendilowatch.example.com
+#   ZENDILOWATCH_PORT       443
+#   ZENDILOWATCH_TLS        on (off only for a zendiloWatch on the same machine)
+#   ZENDILOWATCH_KEY        an ingest key of the app's stage
+#   ZENDILOWATCH_HOST       the Docker host's name, for the entries' host
 
 service:
   flush: 2
   log_level: info
   parsers_file: /fluent-bit/etc/parsers.conf
-  # Kept on disk while Logdock is away.
+  # Kept on disk while zendiloWatch is away.
   storage.path: /var/lib/fluent-bit
   storage.sync: normal
   storage.backlog.mem_limit: 16M
@@ -49,7 +49,7 @@ pipeline:
       copy:
         - com.docker.compose.service service
       add:
-        - host ${LOGDOCK_HOST}
+        - host ${ZENDILOWATCH_HOST}
 
     - name: modify
       match: docker.*
@@ -69,14 +69,14 @@ pipeline:
   outputs:
     - name: http
       match: '*'
-      host: ${LOGDOCK_HOST_NAME}
-      port: ${LOGDOCK_PORT}
-      tls: ${LOGDOCK_TLS}
+      host: ${ZENDILOWATCH_HOST_NAME}
+      port: ${ZENDILOWATCH_PORT}
+      tls: ${ZENDILOWATCH_TLS}
       uri: /api/v1/ingest/logs
       format: json_lines
       json_date_key: timestamp
       json_date_format: iso8601
-      header: Authorization Bearer ${LOGDOCK_KEY}
+      header: Authorization Bearer ${ZENDILOWATCH_KEY}
       compress: gzip
       retry_limit: no_limits
       storage.total_limit_size: 256M

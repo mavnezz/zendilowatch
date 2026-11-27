@@ -37,7 +37,7 @@ const open = ref(false)
 const palette = ref(false)
 const main = useTemplateRef<HTMLElement>('main')
 
-const COLLAPSED_KEY = 'logdock.sidebar'
+const COLLAPSED_KEY = 'zendilowatch.sidebar'
 function storedCollapsed(): boolean {
   try {
     return localStorage.getItem(COLLAPSED_KEY) === 'collapsed'

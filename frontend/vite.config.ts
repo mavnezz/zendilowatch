@@ -15,10 +15,10 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     // `just dev` serves the API here; the browser sees one origin, as behind the proxy.
-    // LOGDOCK_API points it elsewhere, such as the dev stack (http://127.0.0.1:18480).
+    // ZENDILOWATCH_API points it elsewhere, such as the dev stack (http://127.0.0.1:18480).
     proxy: {
-      '/api': { target: process.env.LOGDOCK_API ?? 'http://127.0.0.1:8080' },
-      '/health': { target: process.env.LOGDOCK_API ?? 'http://127.0.0.1:8080' },
+      '/api': { target: process.env.ZENDILOWATCH_API ?? 'http://127.0.0.1:8080' },
+      '/health': { target: process.env.ZENDILOWATCH_API ?? 'http://127.0.0.1:8080' },
     },
   },
   test: {

@@ -1,14 +1,14 @@
 # Vector for one app and stage (docs/forwarders.md): the stdout and stderr of
 # the containers of its compose project that carry the label
-# `logdock.forward=true`, Nginx's access and error log parsed, and Laravel's
-# JSON log files (buffered mode), to Logdock's NDJSON endpoint. Its key
+# `zendilowatch.forward=true`, Nginx's access and error log parsed, and Laravel's
+# JSON log files (buffered mode), to zendiloWatch's NDJSON endpoint. Its key
 # decides the project and stage of everything it sends.
 #
 # Environment:
-#   LOGDOCK_URL    https://logdock.example.com
-#   LOGDOCK_KEY    an ingest key of the app's stage
-#   LOGDOCK_STACK  the compose project whose containers it reads
-#   LOGDOCK_HOST   the Docker host's name, for the entries' host
+#   ZENDILOWATCH_URL    https://zendilowatch.example.com
+#   ZENDILOWATCH_KEY    an ingest key of the app's stage
+#   ZENDILOWATCH_STACK  the compose project whose containers it reads
+#   ZENDILOWATCH_HOST   the Docker host's name, for the entries' host
 #   LARAVEL_LOGS   where Laravel's JSON log files are mounted (/laravel-logs)
 
 data_dir: /var/lib/vector
@@ -17,8 +17,8 @@ sources:
   containers:
     type: docker_logs
     include_labels:
-      - "com.docker.compose.project=${LOGDOCK_STACK}"
-      - "logdock.forward=true"
+      - "com.docker.compose.project=${ZENDILOWATCH_STACK}"
+      - "zendilowatch.forward=true"
 
   # Buffered mode: Monolog's JSON lines, from the files the `json` channel
   # writes. Vector keeps how far it read in its data_dir.
@@ -43,7 +43,7 @@ transforms:
         "message": line,
         "service": service,
         "container": string(.container_name) ?? null,
-        "host": "${LOGDOCK_HOST:-unknown}",
+        "host": "${ZENDILOWATCH_HOST:-unknown}",
         "level": level,
         "attributes": {"stream": .stream, "image": .image}
       }
@@ -89,10 +89,10 @@ transforms:
       . = object!(parse_json!(string!(.message)))
 
 sinks:
-  logdock:
+  zendilowatch:
     type: http
     inputs: [container_lines, laravel_lines]
-    uri: "${LOGDOCK_URL}/api/v1/ingest/logs"
+    uri: "${ZENDILOWATCH_URL}/api/v1/ingest/logs"
     method: post
     compression: gzip
     encoding:
@@ -101,14 +101,14 @@ sinks:
       method: newline_delimited
     auth:
       strategy: bearer
-      token: "${LOGDOCK_KEY}"
+      token: "${ZENDILOWATCH_KEY}"
     request:
       headers:
         Content-Type: application/x-ndjson
     batch:
       max_events: 1000
       timeout_secs: 2
-    # Kept on disk while Logdock is away; Vector retries 408, 429 and 5xx.
+    # Kept on disk while zendiloWatch is away; Vector retries 408, 429 and 5xx.
     # 256 MiB is the smallest disk buffer Vector takes.
     buffer:
       type: disk

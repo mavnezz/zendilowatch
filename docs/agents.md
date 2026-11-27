@@ -1,11 +1,11 @@
 # API tokens and MCP
 
-Programs read Logdock as an account: scripts through the API, Claude and
+Programs read zendiloWatch as an account: scripts through the API, Claude and
 other agents through MCP (Model Context Protocol). Both use an API token.
 
 ## Tokens
 
-*Profile → API tokens → New token.* The token (`ldt_…`) is shown once; Logdock
+*Profile → API tokens → New token.* The token (`ldt_…`) is shown once; zendiloWatch
 keeps its SHA-256 only. It acts for its account:
 
 | Scope | May |
@@ -24,7 +24,7 @@ deleted account's tokens stop with it. The audit log names the token:
 Every request carries the token; no cookie or CSRF token is needed:
 
 ```bash
-curl -H "Authorization: Bearer ldt_…" https://logdock.example.com/api/v1/issues
+curl -H "Authorization: Bearer ldt_…" https://zendilowatch.example.com/api/v1/issues
 ```
 
 The API is described at `/api/v1/openapi.json` (OpenAPI 3.1): a token works
@@ -33,16 +33,16 @@ for every operation that reads, and for those marked `token`
 
 ## MCP
 
-Logdock is an MCP server at `/mcp` (Streamable HTTP, no stream from the
+zendiloWatch is an MCP server at `/mcp` (Streamable HTTP, no stream from the
 server, no session). For Claude Code:
 
 ```bash
-claude mcp add --transport http logdock https://logdock.example.com/mcp \
+claude mcp add --transport http zendilowatch https://zendilowatch.example.com/mcp \
   --header "Authorization: Bearer ldt_…"
 ```
 
 The profile shows this line with the token when it is made. `-s user` makes
-Logdock available in every project instead of the current one.
+zendiloWatch available in every project instead of the current one.
 
 | Tool | What it does |
 |---|---|

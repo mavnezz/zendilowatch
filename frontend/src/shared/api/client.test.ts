@@ -12,7 +12,7 @@ function answer(status: number, body: unknown, headers: Record<string, string> =
 describe('the API client', () => {
   it('returns the data of a successful answer', async () => {
     const fetch = vi.fn(() => Promise.resolve(answer(200, { status: 'live' })))
-    const client = createApiClient({ baseUrl: 'http://logdock.test', fetch })
+    const client = createApiClient({ baseUrl: 'http://zendilowatch.test', fetch })
     await expect(unwrap(client.GET('/health/live'))).resolves.toEqual({ status: 'live' })
   })
 
@@ -20,7 +20,7 @@ describe('the API client', () => {
     const fetch = vi.fn(() =>
       Promise.resolve(answer(503, { code: 'low_disk', detail: 'full' }, { 'Retry-After': '30' })),
     )
-    const client = createApiClient({ baseUrl: 'http://logdock.test', fetch })
+    const client = createApiClient({ baseUrl: 'http://zendilowatch.test', fetch })
     const problem = await unwrap(client.GET('/health/ready')).catch((e: unknown) => e)
     expect(problem).toBeInstanceOf(ApiProblem)
     expect(problem).toMatchObject({
@@ -33,7 +33,7 @@ describe('the API client', () => {
 
   it('reports a network failure as such', async () => {
     const fetch = vi.fn(() => Promise.reject(new TypeError('offline')))
-    const client = createApiClient({ baseUrl: 'http://logdock.test', fetch })
+    const client = createApiClient({ baseUrl: 'http://zendilowatch.test', fetch })
     await expect(unwrap(client.GET('/health/live'))).rejects.toMatchObject({ code: 'network' })
   })
 
@@ -46,7 +46,7 @@ describe('the API client', () => {
       return Promise.resolve(answer(401, { code: 'unauthenticated' }))
     })
     const client = createApiClient({
-      baseUrl: 'http://logdock.test',
+      baseUrl: 'http://zendilowatch.test',
       fetch: fetch as unknown as typeof globalThis.fetch,
     })
     await client.GET('/health/live').catch(() => undefined)

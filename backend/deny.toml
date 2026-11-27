@@ -9,7 +9,7 @@ all-features = true
 yanked = "deny"
 
 [licenses]
-# Permissive licenses compatible with Logdock's Apache-2.0. Anything else
+# Permissive licenses compatible with zendiloWatch's Apache-2.0. Anything else
 # needs a deliberate decision here.
 allow = [
     "0BSD",

@@ -1,0 +1,46 @@
+[package]
+name = "zendilowatch-api"
+description = "HTTP API of zendiloWatch: ingest endpoints, the web interface's API and its static files"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Primary adapter: calls the contexts' use cases, never secondary adapters
+# (no dependency on zendilowatch-infra). See docs/architecture.md, 9.
+[dependencies]
+zendilowatch-identity.workspace = true
+zendilowatch-issues.workspace = true
+zendilowatch-kernel.workspace = true
+zendilowatch-logs.workspace = true
+zendilowatch-monitors.workspace = true
+zendilowatch-performance.workspace = true
+zendilowatch-projects.workspace = true
+zendilowatch-retention.workspace = true
+zendilowatch-sentry.workspace = true
+axum.workspace = true
+axum-extra.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["preserve_order"] }
+tokio.workspace = true
+tokio-stream.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+utoipa.workspace = true
+utoipa-axum.workspace = true
+
+[dev-dependencies]
+zendilowatch-identity = { workspace = true, features = ["testing"] }
+zendilowatch-issues = { workspace = true, features = ["testing"] }
+zendilowatch-logs = { workspace = true, features = ["testing"] }
+zendilowatch-monitors = { workspace = true, features = ["testing"] }
+zendilowatch-performance = { workspace = true, features = ["testing"] }
+zendilowatch-projects = { workspace = true, features = ["testing"] }
+async-trait.workspace = true
+http-body-util.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

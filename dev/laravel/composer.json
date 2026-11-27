@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "logdock/laravel-test",
+    "name": "zendilowatch/laravel-test",
     "type": "project",
-    "description": "The Laravel app Logdock is tried with (dev/laravel)",
+    "description": "The Laravel app zendiloWatch is tried with (dev/laravel)",
     "keywords": [
         "laravel",
         "framework"

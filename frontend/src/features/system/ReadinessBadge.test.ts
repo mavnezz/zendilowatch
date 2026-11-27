@@ -10,7 +10,7 @@ afterEach(() => {
 })
 
 describe('the readiness badge', () => {
-  it('says Logdock is ready', async () => {
+  it('says zendiloWatch is ready', async () => {
     stubApi({ 'GET /health/ready': () => ({ status: 'ready' }) })
     const { wrapper } = mountWith(ReadinessBadge)
     await flushPromises()
